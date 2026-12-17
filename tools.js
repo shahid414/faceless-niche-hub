@@ -2,35 +2,28 @@
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function scoreNiche(i){
   var red=[],missing=[],score=0;
-  // Demand 20
   var demand=0;
-  if(i.similar>=3)demand+=10;else if(i.similar===2)demand+=6;else if(i.similar===1)demand+=3;else{missing.push('Kam az kam 3 similar channels ka proof nahi hai.');}
-  if(i.views==='regular')demand+=10;else if(i.views==='some')demand+=5;else{red.push('Regular views ka proof kamzor hai — sirf ek viral video par faisla mat karo.');}
+  if(i.similar>=3)demand+=10;else if(i.similar===2)demand+=6;else if(i.similar===1)demand+=3;else{missing.push('No proof of at least 3 similar channels yet.');}
+  if(i.views==='regular')demand+=10;else if(i.views==='some')demand+=5;else{red.push('Regular-views proof is weak — do not decide based on one viral video.');}
   score+=demand;
-  // Fresh 15
   var fresh=i.fresh>=3?15:i.fresh===2?10:i.fresh===1?5:0;
-  if(i.fresh<1)missing.push('Fresh small channel (2-3 months, 20k subs se kam) nahi mila.');
+  if(i.fresh<1)missing.push('No fresh small channel found (2-3 months old, under 20k subscribers).');
   score+=fresh;
-  // Competition 20
   var comp=0;
-  if(i.competitors<10)comp+=12;else if(i.competitors<20)comp+=7;else if(i.competitors<40)comp+=3;else red.push('Exact angle mein competitors bohat zyada hain.');
-  if(i.totalVideos<500)comp+=8;else if(i.totalVideos<=1000)comp+=5;else if(i.totalVideos<=3000)comp+=2;else red.push('Angle mein total videos bohat zyada hain — saturation risk hai.');
+  if(i.competitors<10)comp+=12;else if(i.competitors<20)comp+=7;else if(i.competitors<40)comp+=3;else red.push('There are too many competitors in this exact angle.');
+  if(i.totalVideos<500)comp+=8;else if(i.totalVideos<=1000)comp+=5;else if(i.totalVideos<=3000)comp+=2;else red.push('There are too many total videos in this angle — saturation risk.');
   score+=comp;
-  // Budget 15
   var bud=i.budget>=15000?15:i.budget>=5000?11:i.budget>=1000?7:3;
-  if(i.budget<5000)red.push('Budget kam hai — 3 months ka runway plan lazmi banao, paid tools abhi mat lo.');
+  if(i.budget<5000)red.push('Budget is low — plan a 3-month runway and do not buy paid tools yet.');
   score+=bud;
-  // Skill/device 15
   var skillMap={beginner:8,canva:11,capcut:13,advanced:15};
   var skill=skillMap[i.skill]||8;
   if(i.device==='mobile'&&i.skill==='beginner')skill=Math.min(skill,9);
   score+=skill;
-  // Policy 10
   var pol=i.policy==='low'?10:i.policy==='medium'?5:0;
-  if(i.policy==='high')red.push('Policy / reused-content risk HIGH hai — ye angle monetization ke liye khatarnak hai.');
-  if(i.policy==='medium')red.push('Policy risk medium hai — original narration, visuals aur structure lazmi add karo.');
+  if(i.policy==='high')red.push('Policy / reused-content risk is HIGH — this angle is dangerous for monetization.');
+  if(i.policy==='medium')red.push('Policy risk is medium — add original narration, visuals and structure.');
   score+=pol;
-  // Monetization 5
   var mon=i.audience==='usa'?5:i.audience==='global'?4:2;
   score+=mon;
   score=Math.round(clamp(score,0,100));
@@ -39,13 +32,13 @@ function scoreNiche(i){
   if(i.similar<1&&i.fresh<1)verdict='Reject';
   var plan=[];
   for(var n=1;n<=30;n++){
-    var phase=n<=10?'Test batch: angle ke 10 mukhtalif topics, ek hi format rakho.':n<=20?'Jo topics par clicks aaye, unhi ki variations banao.':'Best 3 videos ka style repeat karo, kamzor topics drop karo.';
+    var phase=n<=10?'Test batch: 10 different topics in the angle, keep one format.':n<=20?'Make variations of the topics that earned clicks.':'Repeat the style of your best 3 videos and drop weak topics.';
     plan.push('Video '+n+': '+phase);
   }
   return {score:score,verdict:verdict,red:red,missing:missing,plan:plan,
     parts:{demand:demand,fresh:fresh,competition:comp,budget:bud,skill:skill,policy:pol,monetization:mon}};
 }
-var RPM_PRESETS={ // USD per 1000 views, educational estimate ranges only
+var RPM_PRESETS={
   education:[4,9,18],finance:[10,22,45],technology:[5,12,25],entertainment:[1,3,7],
   stories:[1.5,4,9],science:[3,7,15],psychology:[2,5,11],gaming:[1,2.5,6],general:[1.5,4,9]
 };
@@ -70,24 +63,24 @@ function calcRPM(i){
 function generateIdeas(i){
   var angle=(i.angle||i.category||'faceless topic').trim();
   var formats={
-    list:['{n} {angle} Facts Jo Log Ghalat Samajhte Hain','{angle}: {n} Cheezein Jo Har Beginner Ko Pata Honi Chahiyein'],
-    levels:['{angle} Levels Explained — Level 1 se Level 10 Tak','{angle} Kitna Dangerous Ho Sakta Hai? Har Level Samjho'],
-    story:['{angle} Ki Woh Kahani Jo Kam Log Jante Hain','Ek Raat Mein {angle} Ne Sab Badal Diya'],
-    comparison:['{angle} vs Aam Tareeqa — Asal Farq Kya Hai?','{angle} Ke 2 Tareeqay: Kaunsa Behtar Hai?'],
-    explainer:['{angle} Asaan Alfaaz Mein Samjho','{angle} Kaam Kaise Karta Hai? Step by Step'],
-    quiz:['{angle} Quiz — Kitne Jawab Sahi De Sakte Ho?','{angle} Par Apna Knowledge Test Karo']
+    list:['{n} {angle} Facts Most People Get Wrong','{angle}: {n} Things Every Beginner Should Know'],
+    levels:['{angle} Levels Explained — From Level 1 to Level 10','How Dangerous Can {angle} Get? Every Level Explained'],
+    story:['The {angle} Story Few People Know','How {angle} Changed Everything in One Night'],
+    comparison:['{angle} vs the Normal Way — What Is the Real Difference?','2 Ways to Do {angle}: Which Is Better?'],
+    explainer:['{angle} Explained in Simple Words','How Does {angle} Work? Step by Step'],
+    quiz:['{angle} Quiz — How Many Can You Get Right?','Test Your Knowledge of {angle}']
   };
-  var hooks=['Pehle 5 seconds mein sab se hairan karne wali baat rakho.','Ek sawal se shuru karo jiska jawab akhir mein mile.','Galat fehmi se shuru karo, phir asal haqeeqat dikhao.'];
-  var thumbs=['YEH KYA HUA?','LEVEL 10?','GALAT SAMJHA!','ASAL SACH','HAIRAN KUN!','STOP!'];
-  var topics=['shuruaat aur tareekh','sab se bari galat fehmi','level by level farq','real example','aam logon ki ghaltiyan','expert tareeqa','kam budget wala tareeqa','mobile par kaise karein','USA audience ke liye angle','policy-safe original tareeqa',
-  'pehla step','dusra step','tools jo chahiyein','waqt kitna lagta hai','result kaise check karein','common sawal jawab','myth vs fact','chhota case study','beginner checklist','advanced tips',
-  'galti number ek','galti number do','sahi order','quality check','title ka farq','thumbnail ka farq','retention trick','series part one','series part two','final summary'];
+  var hooks=['Put the most surprising point in the first 5 seconds.','Start with a question whose answer comes at the end.','Start with a common myth, then show the real fact.'];
+  var thumbs=['WHAT HAPPENED?','LEVEL 10?','WRONG IDEA!','THE REAL TRUTH','SHOCKING!','STOP!'];
+  var topics=['the beginning and history','the biggest misconception','level-by-level differences','a real example','common mistakes people make','the expert approach','the low-budget approach','how to do it on mobile','the angle for a USA audience','the policy-safe original approach',
+  'the first step','the second step','tools you need','how long it takes','how to check results','common questions answered','myth vs fact','a short case study','a beginner checklist','advanced tips',
+  'mistake number one','mistake number two','the right order','a quality check','the title difference','the thumbnail difference','a retention trick','series part one','series part two','the final summary'];
   var tmpl=formats[i.format]||formats.explainer;
   var out=[];
   for(var n=0;n<i.count;n++){
     var title=tmpl[n%tmpl.length].replace('{angle}',angle).replace('{n}',String(5+(n%6)));
     out.push({topic:angle+' — '+topics[n%topics.length],title:title,hook:hooks[n%hooks.length],thumb:thumbs[n%thumbs.length],
-      note:'Apni original narration, apne visuals aur apna structure add karo. Kisi competitor ka title ya script copy mat karo.'});
+      note:'Add your own original narration, visuals and structure. Do not copy a competitor title or script.'});
   }
   return out;
 }

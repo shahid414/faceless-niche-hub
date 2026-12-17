@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Domain final hone par har URL ko absolute https://your-domain/... se replace karo. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/index.html</loc></url>
-  <url><loc>/youtube-niche-finder.html</loc></url>
-  <url><loc>/youtube-rpm-calculator.html</loc></url>
-  <url><loc>/video-idea-generator.html</loc></url>
-  <url><loc>/methodology.html</loc></url>
-  <url><loc>/free-niche-sheet.html</loc></url>
-  <url><loc>/about.html</loc></url>
-  <url><loc>/disclosure.html</loc></url>
-  <url><loc>/privacy.html</loc></url>
-  <url><loc>/earnings-disclaimer.html</loc></url>
-  <url><loc>/contact.html</loc></url>
-  <url><loc>/guides.html</loc></url>
-  <url><loc>/guide-niche-research.html</loc></url>
-  <url><loc>/guide-faceless-basics.html</loc></url>
-  <url><loc>/guide-budget-mobile.html</loc></url>
-  <url><loc>/guide-usa-audience.html</loc></url>
-  <url><loc>/guide-voice-editing.html</loc></url>
-  <url><loc>/guide-titles-thumbnails.html</loc></url>
-  <url><loc>/guide-monetization.html</loc></url>
-  <url><loc>/guide-policy.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/youtube-niche-finder.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/youtube-rpm-calculator.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/video-idea-generator.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/methodology.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/free-niche-sheet.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/about.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/disclosure.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/privacy.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/earnings-disclaimer.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/contact.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guides.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-niche-research.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-faceless-basics.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-budget-mobile.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-usa-audience.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-voice-editing.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-titles-thumbnails.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-monetization.html</loc></url>
+  <url><loc>https://faceless-niche-hub.vercel.app/guide-policy.html</loc></url>
 </urlset>
