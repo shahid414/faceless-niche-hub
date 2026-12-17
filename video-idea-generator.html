@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Idea Generator — Faceless Channel Ke Liye Topics Aur Titles</title><meta name="description" content="Free video idea generator: niche angle se 10, 20 ya 30 starter topics, title angles, hooks aur thumbnail text. Originality warning ke saath.">
+<meta property="og:title" content="Video Idea Generator — Faceless Channel Ke Liye Topics Aur Titles"><meta property="og:description" content="Free video idea generator: niche angle se 10, 20 ya 30 starter topics, title angles, hooks aur thumbnail text. Originality warning ke saath.">
+<meta property="og:type" content="website">
+<!-- Canonical domain abhi select nahi hua; domain final hone par absolute canonical add hoga. -->
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav">
+<a class="logo" href="index.html">Faceless <span>Niche Hub</span></a>
+<a href="youtube-niche-finder.html">Niche Finder</a>
+<a href="youtube-rpm-calculator.html">RPM Calculator</a>
+<a href="video-idea-generator.html">Idea Generator</a>
+<a href="guides.html">Guides</a>
+<a href="methodology.html">Methodology</a>
+<a href="free-niche-sheet.html">Free Sheet</a>
+<a class="btn" href="youtube-niche-finder.html">Niche Check Karo</a>
+</div></header><main>
+<h1>Video Idea Generator</h1>
+<p>Apni validated niche ka exact angle likho. Tool starter topics, title angles, opening hooks aur thumbnail text dega — 30-video test ke liye.</p>
+<form id="ideaForm">
+<label>Niche category</label><input id="category" value="Disaster / Science">
+<label>Exact angle</label><input id="angle" value="Tornado Levels" required>
+<label>Format</label><select id="format">
+<option value="levels">Levels / Scale</option><option value="list">List</option>
+<option value="story">Story</option><option value="comparison">Comparison</option>
+<option value="explainer">Explainer</option><option value="quiz">Quiz</option></select>
+<label>Kitni ideas?</label><select id="count"><option>10</option><option>20</option><option selected>30</option></select>
+<p><button class="btn" type="submit">Ideas Generate Karo</button></p>
+</form>
+<div class="result" id="ideaResult"></div>
+<p class="note"><strong>Originality warning:</strong> Ye ideas starting point hain. Kisi competitor ka title, script ya visuals copy mat karo. Apni narration, apna structure aur verified facts add karo, warna reused-content policy risk hoga.</p>
+</main><footer><div class="foot">
+<span>Roman Urdu Faceless Niche Hub — data se niche check karo, income guarantee koi nahi.</span>
+<a href="about.html">About</a><a href="methodology.html">Methodology</a>
+<a href="disclosure.html">Disclosure</a><a href="privacy.html">Privacy</a>
+<a href="earnings-disclaimer.html">Earnings Disclaimer</a><a href="contact.html">Contact</a>
+</div></footer>
+<script src="tools.js"></script><script>
+document.getElementById('ideaForm').addEventListener('submit',function(e){e.preventDefault();
+var v=function(id){return document.getElementById(id).value;};
+var ideas=generateIdeas({category:v('category'),angle:v('angle'),format:v('format'),count:+v('count')});
+var box=document.getElementById('ideaResult');box.style.display='block';box.className='result';
+box.innerHTML='<h3>'+ideas.length+' Starter Ideas</h3>'+ideas.map(function(x,i){
+return '<div class="card" style="margin:10px 0"><strong>'+(i+1)+'. '+x.title+'</strong>'
++'<p class="muted">Topic: '+x.topic+'<br>Hook: '+x.hook+'<br>Thumbnail text: '+x.thumb+'</p>'
++'<p>'+x.note+'</p></div>';}).join('');
+box.scrollIntoView({behavior:'smooth'});});
+</script></body></html>

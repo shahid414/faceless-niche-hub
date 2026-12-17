@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube RPM Calculator — PKR aur USD Earning Estimate</title><meta name="description" content="Free YouTube RPM calculator: monthly views, audience country aur niche se low expected high earning range PKR/USD mein, reverse goal aur break-even views. Estimate only.">
+<meta property="og:title" content="YouTube RPM Calculator — PKR aur USD Earning Estimate"><meta property="og:description" content="Free YouTube RPM calculator: monthly views, audience country aur niche se low expected high earning range PKR/USD mein, reverse goal aur break-even views. Estimate only.">
+<meta property="og:type" content="website">
+<!-- Canonical domain abhi select nahi hua; domain final hone par absolute canonical add hoga. -->
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav">
+<a class="logo" href="index.html">Faceless <span>Niche Hub</span></a>
+<a href="youtube-niche-finder.html">Niche Finder</a>
+<a href="youtube-rpm-calculator.html">RPM Calculator</a>
+<a href="video-idea-generator.html">Idea Generator</a>
+<a href="guides.html">Guides</a>
+<a href="methodology.html">Methodology</a>
+<a href="free-niche-sheet.html">Free Sheet</a>
+<a class="btn" href="youtube-niche-finder.html">Niche Check Karo</a>
+</div></header><main>
+<h1>YouTube RPM Calculator</h1>
+<p>Monthly views aur audience select karo. Tool low, expected aur high earning range dega. <strong>Ye sirf estimate hai</strong> — YouTube koi universal RPM table publish nahi karta. Asal RPM country, season, watch time, ad formats aur policy status se badalta hai.</p>
+<form id="rpmForm">
+<label>Monthly views</label><input id="views" type="number" value="100000" min="0">
+<label>Audience country</label><select id="country"><option value="usa">USA</option><option value="mixed">Mixed</option><option value="pakistan">Pakistan</option><option value="other">Other</option></select>
+<label>Niche category</label><select id="category">
+<option value="education">Education</option><option value="finance">Finance</option>
+<option value="technology">Technology</option><option value="entertainment">Entertainment</option>
+<option value="stories">Stories</option><option value="science" selected>Science / Disaster</option>
+<option value="psychology">Psychology</option><option value="gaming">Gaming</option>
+<option value="general">General</option></select>
+<label>Format</label><select id="format"><option value="long">Long-form</option><option value="shorts">Shorts</option></select>
+<label>Average video length (minutes)</label><input id="length" type="number" value="8" min="0" step="0.5">
+<label>Currency</label><select id="currency"><option value="PKR">PKR</option><option value="USD">USD</option></select>
+<label>Exchange rate (1 USD = kitne PKR) — apni current rate likho</label><input id="rate" type="number" value="280" min="1">
+<label>Monthly production cost (selected currency mein)</label><input id="cost" type="number" value="15000" min="0">
+<label>Target monthly income (selected currency mein, reverse goal)</label><input id="goal" type="number" value="100000" min="0">
+<p><button class="btn" type="submit">Estimate Calculate Karo</button></p>
+</form>
+<div class="result" id="rpmResult"></div>
+<p class="note">Methodology: category preset ranges educational estimates hain, official YouTube rates nahi. Har result ke saath estimate label hai. <a href="earnings-disclaimer.html">Earnings disclaimer parho</a>.</p>
+</main><footer><div class="foot">
+<span>Roman Urdu Faceless Niche Hub — data se niche check karo, income guarantee koi nahi.</span>
+<a href="about.html">About</a><a href="methodology.html">Methodology</a>
+<a href="disclosure.html">Disclosure</a><a href="privacy.html">Privacy</a>
+<a href="earnings-disclaimer.html">Earnings Disclaimer</a><a href="contact.html">Contact</a>
+</div></footer>
+<script src="tools.js"></script><script>
+document.getElementById('rpmForm').addEventListener('submit',function(e){e.preventDefault();
+var v=function(id){return document.getElementById(id).value;};
+var r=calcRPM({views:+v('views'),country:v('country'),category:v('category'),format:v('format'),
+length:+v('length'),currency:v('currency'),rate:+v('rate'),cost:+v('cost'),goal:+v('goal')});
+var fmt=function(n){return r.currency+' '+Math.round(n).toLocaleString('en-US');};
+var box=document.getElementById('rpmResult');box.style.display='block';box.className='result';
+box.innerHTML='<h3>Estimated Monthly Revenue (estimate only)</h3><table>'
++'<tr><th>Range</th><th>RPM (USD/1000 views)</th><th>Revenue</th><th>Cost ke baad</th></tr>'
++'<tr><td>Low</td><td>$'+r.rpm[0].toFixed(2)+'</td><td>'+fmt(r.revenue[0])+'</td><td>'+fmt(r.net[0])+'</td></tr>'
++'<tr><td>Expected</td><td>$'+r.rpm[1].toFixed(2)+'</td><td>'+fmt(r.revenue[1])+'</td><td>'+fmt(r.net[1])+'</td></tr>'
++'<tr><td>High</td><td>$'+r.rpm[2].toFixed(2)+'</td><td>'+fmt(r.revenue[2])+'</td><td>'+fmt(r.net[2])+'</td></tr></table>'
++'<p><strong>Reverse goal:</strong> target income ke liye expected RPM par takreeban <strong>'+r.viewsForGoal.toLocaleString('en-US')+' views/month</strong> chahiyein (estimate).</p>'
++'<p><strong>Break-even:</strong> production cost nikalne ke liye takreeban <strong>'+r.breakEven.toLocaleString('en-US')+' views/month</strong> chahiyein (estimate).</p>'
++'<p>Agla step: <a href="youtube-niche-finder.html">niche validate karo</a>.</p>';
+box.scrollIntoView({behavior:'smooth'});});
+</script></body></html>

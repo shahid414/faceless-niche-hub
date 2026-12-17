@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Niche Finder — Faceless Niche Scorecard Roman Urdu Mein</title><meta name="description" content="Free YouTube niche finder scorecard: 7 criteria, 100-point score, Launch Refine Reject verdict, red flags aur 30-video test plan. Roman Urdu guide ke saath.">
+<meta property="og:title" content="YouTube Niche Finder — Faceless Niche Scorecard Roman Urdu Mein"><meta property="og:description" content="Free YouTube niche finder scorecard: 7 criteria, 100-point score, Launch Refine Reject verdict, red flags aur 30-video test plan. Roman Urdu guide ke saath.">
+<meta property="og:type" content="website">
+<!-- Canonical domain abhi select nahi hua; domain final hone par absolute canonical add hoga. -->
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav">
+<a class="logo" href="index.html">Faceless <span>Niche Hub</span></a>
+<a href="youtube-niche-finder.html">Niche Finder</a>
+<a href="youtube-rpm-calculator.html">RPM Calculator</a>
+<a href="video-idea-generator.html">Idea Generator</a>
+<a href="guides.html">Guides</a>
+<a href="methodology.html">Methodology</a>
+<a href="free-niche-sheet.html">Free Sheet</a>
+<a class="btn" href="youtube-niche-finder.html">Niche Check Karo</a>
+</div></header><main>
+<h1>YouTube Niche Finder — Faceless Niche Scorecard</h1>
+<p>Apni niche ka exact angle likho aur evidence bharo. Tool 7 criteria par 100-point score, verdict, red flags aur 30-video test plan dega. Ye tool koi database nahi hai — tumhari apni research ko decision mein badalta hai.</p>
+<form id="scoreForm">
+<label>Niche category</label><input id="niche" value="Disaster / Science" required>
+<label>Exact angle / format</label><input id="angle" value="Tornado levels explained" required>
+<label>Target audience</label><select id="audience"><option value="usa">USA</option><option value="global">Global English</option><option value="pakistan">Pakistan</option></select>
+<label>Monthly budget (PKR)</label><input id="budget" type="number" value="15000" min="0">
+<label>Device</label><select id="device"><option value="mobile">Mobile only</option><option value="laptop">Weak laptop</option><option value="pc">PC</option></select>
+<label>Editing skill</label><select id="skill"><option value="beginner">Beginner</option><option value="canva">Canva level</option><option value="capcut" selected>CapCut level</option><option value="advanced">Advanced</option></select>
+<label>Fresh small channels kitne mile? (2-3 months, 20k subs se kam)</label><input id="fresh" type="number" value="3" min="0">
+<label>Similar channels total kitne mile?</label><input id="similar" type="number" value="4" min="0">
+<label>Regular views ka proof</label><select id="views"><option value="regular">Regular views har video par</option><option value="some">Kuch videos par views</option><option value="spike">Sirf ek viral video</option></select>
+<label>Exact angle mein competitor channels</label><input id="competitors" type="number" value="6" min="0">
+<label>Angle mein total videos (approx)</label><input id="totalVideos" type="number" value="350" min="0">
+<label>Policy / reused-content risk</label><select id="policy"><option value="low">Low — original content</option><option value="medium">Medium</option><option value="high">High — reused/templated</option></select>
+<p><button class="btn" type="submit">Score Check Karo</button></p>
+</form>
+<div class="result" id="scoreResult"></div>
+<h2>Score Kaise Banta Hai?</h2>
+<table><tr><th>Area</th><th>Weight</th></tr>
+<tr><td>Demand proof</td><td>20</td></tr><tr><td>Fresh-channel proof</td><td>15</td></tr>
+<tr><td>Competition</td><td>20</td></tr><tr><td>Budget fit</td><td>15</td></tr>
+<tr><td>Skill/device fit</td><td>15</td></tr><tr><td>Policy/originality</td><td>10</td></tr>
+<tr><td>Monetization fit</td><td>5</td></tr></table>
+<p class="note">70+ score Launch, 45-69 Refine, 45 se kam Reject. High policy risk par verdict hamesha Reject hoga, score jo bhi ho.</p>
+</main><footer><div class="foot">
+<span>Roman Urdu Faceless Niche Hub — data se niche check karo, income guarantee koi nahi.</span>
+<a href="about.html">About</a><a href="methodology.html">Methodology</a>
+<a href="disclosure.html">Disclosure</a><a href="privacy.html">Privacy</a>
+<a href="earnings-disclaimer.html">Earnings Disclaimer</a><a href="contact.html">Contact</a>
+</div></footer>
+<script src="tools.js"></script><script>
+document.getElementById('scoreForm').addEventListener('submit',function(e){e.preventDefault();
+var v=function(id){return document.getElementById(id).value;};
+var r=scoreNiche({audience:v('audience'),budget:+v('budget'),device:v('device'),skill:v('skill'),
+fresh:+v('fresh'),similar:+v('similar'),views:v('views'),competitors:+v('competitors'),
+totalVideos:+v('totalVideos'),policy:v('policy')});
+var box=document.getElementById('scoreResult');
+box.className='result'+(r.verdict==='Refine'?' warn':r.verdict==='Reject'?' bad':'');
+box.style.display='block';
+var html='<div class="score">'+r.score+'/100 — '+r.verdict+'</div>';
+html+='<p>Demand '+r.parts.demand+'/20 · Fresh '+r.parts.fresh+'/15 · Competition '+r.parts.competition+'/20 · Budget '+r.parts.budget+'/15 · Skill '+r.parts.skill+'/15 · Policy '+r.parts.policy+'/10 · Monetization '+r.parts.monetization+'/5</p>';
+if(r.red.length)html+='<h3>Red Flags</h3><ul>'+r.red.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+if(r.missing.length)html+='<h3>Missing Evidence</h3><ul>'+r.missing.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+html+='<h3>30-Video Test Plan</h3><ol>'+r.plan.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';
+html+='<p>Agla step: <a href="youtube-rpm-calculator.html">RPM range dekho</a> phir <a href="video-idea-generator.html">video ideas banao</a>.</p>';
+box.innerHTML=html;box.scrollIntoView({behavior:'smooth'});});
+</script></body></html>
